@@ -1,0 +1,21 @@
+name: ctf-ml-env
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - numpy
+  - pandas
+  - matplotlib
+  - seaborn
+  - scikit-learn
+  - jupyterlab
+  - networkx
+  - pip:
+      - requests
+      - pycryptodome
+      - z3-solver
+      - scapy
+      - beautifulsoup4
+      - pillow

@@ -156,6 +156,22 @@ in
       # https://github.com/NixOS/nixpkgs/pull/584534
       brave = (prev.callPackage "${inputs.nixpkgs-fixes}/pkgs/applications/networking/browsers/brave" { }).brave;
 
+      # Discord 1.0.171 needs its packaged module directory at startup.
+      discord = if prev.discord.version != "1.0.171" then prev.discord else
+        prev.discord.override {
+          buildFHSEnv = args:
+            let
+              root = "${prev.discord.unwrappedDiscord}/opt/Discord";
+              info = "${root}/resources/build_info.json";
+              localInfo = prev.runCommand "discord-local-build-info.json" { } ''
+                ${prev.jq}/bin/jq --arg modules "${root}/modules" \
+                  '. + {disableUpdater: true, localModulesRoot: $modules}' "${info}" > "$out"
+              '';
+            in prev.buildFHSEnv (args // {
+              extraBwrapArgs = (args.extraBwrapArgs or [ ]) ++ [ "--ro-bind ${localInfo} ${info}" ];
+            });
+        };
+
       # Goodix 27c6:5125 in this Huawei CREM-WXX9 is not supported upstream yet.
       # https://gitlab.freedesktop.org/libfprint/libfprint/-/merge_requests/648
       # Keep the driver's default guard against replacing an existing pairing;

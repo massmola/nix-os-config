@@ -13,8 +13,8 @@
       nixosConfigurations.marvin = nixpkgs.lib.nixosSystem {
 
         system = "x86_64-linux";
-        
-        specialArgs = { 
+
+        specialArgs = {
           inherit inputs;
         };
 
@@ -25,6 +25,12 @@
           # Main configuration file for NixOS
           ./conf/configuration.nix
 
+          inputs.claude-desktop-nix-flake.nixosModules.default
+          {
+            nixpkgs.config.allowUnfree = true;
+            programs.claude-desktop.enable = true;
+          }
+
           # User configuration with home-manager
           inputs.home-manager.nixosModules.home-manager
           {
@@ -34,12 +40,9 @@
             # Personal User Configuration
             home-manager.users.spatola = import ./home/spatola.nix;
 
-            # Work User Configuration
-            home-manager.users.ict = import ./home/ict.nix;
-
             # Optionally, use home-manager.extraSpecialArgs to pass
             # arguments to home.nix
-            home-manager.extraSpecialArgs = { 
+            home-manager.extraSpecialArgs = {
               inherit inputs;
             };
           }
@@ -68,5 +71,7 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    claude-desktop-nix-flake.url = "github:poeck/claude-desktop-nix-flake";
   };
 }

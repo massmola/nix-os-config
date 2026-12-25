@@ -1,6 +1,6 @@
 # NixOS Configuration (Marvin)
 
-This repository contains the NixOS system configuration for the host **marvin**, managing user environments for **spatola** and **ict** using `home-manager`.
+This repository contains the NixOS system configuration for the host **marvin**, managing the user environment for **spatola** using `home-manager`.
 
 ## Structure
 
@@ -12,7 +12,6 @@ This repository contains the NixOS system configuration for the host **marvin**,
 ├── home
 │   ├── common.nix                  # Shared home-manager configuration
 │   ├── flake                       # (Directory)
-│   ├── ict.nix                     # User configuration for 'ict'
 │   ├── spatola.nix                 # User configuration for 'spatola'
 │   └── vscode_settings.json        # VS Code settings
 ├── flake.lock

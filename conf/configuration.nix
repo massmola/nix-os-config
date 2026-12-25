@@ -130,19 +130,6 @@ in
     ];
   };
 
-  users.users.ict = {
-    isNormalUser = true;
-    description = "ICT";
-    extraGroups = [
-      "wheel"
-      "networkmanager"
-      "docker"
-      "wireshark"
-      "audio"
-    ];
-    hashedPassword = "$6$9qX8k0blae/Ev1Vj$Uu6ptnWrQhyo6OnmKHXCGScw5nRdnGbKlxGJ1gDmKqyyvxDzfvW4dy/2nF4cfuuoNktBRmONPsjwOpbWambVB/"; # Use hashed password or `password` for plain text
-  };
-
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.permittedInsecurePackages = [
